@@ -5,15 +5,14 @@ const year = document.querySelector('[data-year]');
 const translations = [
   ['.skip-link', 'ข้ามไปยังเนื้อหา'],
   ['nav a[href="#about"]', 'เกี่ยวกับ'], ['nav a[href="#work"]', 'ผลงาน'], ['nav a[href="#skills"]', 'ทักษะ'], ['nav a[href="#contact"]', 'ติดต่อ'],
-  ['.hero .eyebrow', '<span></span> นักศึกษาฝึกงานด้าน AI Engineer'],
-  ['.hero-intro', 'นักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีสารสนเทศอัจฉริยะ มหาวิทยาลัยวลัยลักษณ์ มีความสนใจด้านการพัฒนา AI และแอปพลิเคชันที่ขับเคลื่อนด้วย LLM'],
+  ['.hero .eyebrow', '<span></span> นักพัฒนา Full-Stack'],
+  ['.hero-intro', 'นักพัฒนาแอปพลิเคชันมือถือ | นักพัฒนา Back End'],
   ['.button-primary', 'ดูผลงาน <span aria-hidden="true">↘</span>'], ['.button-secondary', 'ดาวน์โหลดเรซูเม่'],
   ['.hero-contact-title', 'ติดต่อ'], ['.hero-facts div:nth-child(1) dt', 'อีเมล'], ['.hero-facts div:nth-child(3) dt', 'ที่อยู่'], ['.hero-facts div:nth-child(3) dd', 'ยะลา ประเทศไทย'], ['.hero-facts div:nth-child(4) dt', 'โทรศัพท์'],
   ['.availability', '<span></span> สนใจโอกาสฝึกงาน'], ['.portrait-note', 'ระบบ AI · ระบบอัตโนมัติ · การแก้ปัญหาในโลกจริง'],
   ['#about .section-label p', 'เกี่ยวกับ'],
   ['#about-title', 'ประวัติส่วนตัว'],
-  ['.about-detail p:nth-child(1)', 'นักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีสารสนเทศอัจฉริยะ มหาวิทยาลัยวลัยลักษณ์ มีความสนใจด้านการพัฒนา AI และแอปพลิเคชันที่ขับเคลื่อนด้วย LLM'],
-  ['.about-detail p:nth-child(2)', 'มีประสบการณ์ในการออกแบบ Logic ของระบบ AI พัฒนา Workflow แบบ Multi-Agent และเชื่อมต่อ RAG และ MCP สำหรับการค้นคืนข้อมูล มุ่งพัฒนาแอปพลิเคชันอัจฉริยะและระบบอัตโนมัติเพื่อแก้ไขปัญหาในโลกการทำงานจริง'],
+  ['.about-detail p:nth-child(1)', 'นักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีสารสนเทศอัจฉริยะ มหาวิทยาลัยวลัยลักษณ์ มีประสบการณ์พัฒนาเว็บและแอปพลิเคชันมือถือด้วย Python, JavaScript, React, React Native รวมถึงเทคโนโลยี Backend เช่น FastAPI และ Express อีกทั้งมีความคุ้นเคยกับเทคโนโลยี AI ได้แก่ LLMs, RAG, Multi-Agent Architecture และ MCP ผ่านโปรเจกต์ทางการศึกษา สนใจด้านการพัฒนาซอฟต์แวร์ การแก้ปัญหา และการเรียนรู้เทคโนโลยีใหม่'],
   ['#work .section-label p', 'ผลงาน'], ['.work-heading .kicker', 'โปรเจกต์'], ['.project-type', 'ระบบสร้างเอกสารด้วย AI'],
   ['.project-summary h3', 'ระบบสร้างเอกสาร AUN-QA ด้วย AI (Generator Service)'],
   ['.project-summary > p:not(.project-type)', 'พัฒนาระบบสร้างเอกสารประเมินคุณภาพการศึกษาตามเกณฑ์ AUN-QA โดยใช้ Multi-Agent Architecture และ LLM ร่วมกับ RAG เพื่อค้นคืนข้อมูลและ Evidence ที่เกี่ยวข้อง สำหรับสร้างเนื้อหาในเอกสาร DOCX ตาม Template ที่กำหนด'],
@@ -38,7 +37,7 @@ const translations = [
   ['.dee-contributions li:nth-child(6) p', 'พัฒนากราฟอุณหภูมิ ความชื้น ฝน ลม และ UV พร้อมธีมที่เปลี่ยนตามข้อมูลอากาศของชั่วโมงปัจจุบัน'],
   ['.dee-result-title', 'ผลลัพธ์'], ['.dee-result-copy', 'แอป Android ที่รวมการดูพยากรณ์อากาศและการสนทนากับ AI ไว้ในที่เดียว พร้อมไฟล์ APK ให้ดาวน์โหลดและติดตั้งใช้งานจริง'], ['.dee-download', 'ดาวน์โหลด Dee <span aria-hidden="true">↗</span>'], ['.generator-github', 'ดู GitHub <span aria-hidden="true">↗</span>'], ['.dee-github', 'ดู GitHub <span aria-hidden="true">↗</span>'],
   ['#skills .section-label p', 'ความสามารถ'], ['#skills-title', 'เครื่องมือและทักษะ'],
-  ['.skill-groups article:nth-child(1) h3', 'AI และ LLM'], ['.skill-groups article:nth-child(2) h3', 'การเขียนโปรแกรม'], ['.skill-groups article:nth-child(3) h3', 'เฟรมเวิร์กและการพัฒนา'], ['.skill-groups article:nth-child(4) h3', 'เครื่องมือ AI และการพัฒนา'],
+  ['.skill-groups article:nth-child(1) h3', 'AI และ LLM'], ['.skill-groups article:nth-child(2) h3', 'การเขียนโปรแกรม / ฐานข้อมูล'], ['.skill-groups article:nth-child(3) h3', 'เฟรมเวิร์กและการพัฒนา'], ['.skill-groups article:nth-child(4) h3', 'เครื่องมือ AI และการพัฒนา'],
   ['.education .section-label p', 'การศึกษา'], ['.education .kicker', 'มหาวิทยาลัยวลัยลักษณ์'], ['#education-title', 'เทคโนโลยีสารสนเทศอัจฉริยะ'], ['.education-meta p:nth-child(1) span', 'ชั้นปี'], ['.education-meta p:nth-child(1) strong', 'ปีที่ 3'],
   ['.footer-bottom a', 'กลับขึ้นด้านบน ↑']
 ];
@@ -85,33 +84,22 @@ let typewriterTimer;
 function startTypewriter(fromIntro = false) {
   clearTimeout(typewriterTimer);
   if (!typewriter) return;
+  const title = 'Full-Stack Developer';
   if (reducedMotion.matches) {
-    typewriter.textContent = 'LLM Applications / Multi-Agent | RAG';
+    typewriter.textContent = title;
     typewriter.classList.remove('is-animated');
     return;
   }
-  const words = ['LLM Applications', 'Multi-Agent | RAG'];
-  let wordIndex = 0;
-  let character = fromIntro ? words[0].length : 0;
-  let deleting = fromIntro;
-  typewriter.textContent = fromIntro ? words[0] : '';
+  let character = fromIntro ? title.length : 0;
+  typewriter.textContent = fromIntro ? title : '';
   typewriter.classList.add('is-animated');
+  if (fromIntro) return;
   function tick() {
-    const word = words[wordIndex];
-    character += deleting ? -1 : 1;
-    typewriter.textContent = word.slice(0, character);
-    let delay = deleting ? 45 : 95;
-    if (!deleting && character === word.length) {
-      deleting = true;
-      delay = 1800;
-    } else if (deleting && character === 0) {
-      deleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      delay = 300;
-    }
-    typewriterTimer = setTimeout(tick, delay);
+    character += 1;
+    typewriter.textContent = title.slice(0, character);
+    if (character < title.length) typewriterTimer = setTimeout(tick, 95);
   }
-  typewriterTimer = setTimeout(tick, fromIntro ? 1800 : 200);
+  typewriterTimer = setTimeout(tick, 200);
 }
 function runIntro() {
   if (reducedMotion.matches || location.hash) { startTypewriter(); return; }
@@ -132,20 +120,10 @@ function runIntro() {
     }
   }
   async function play() {
-    text.classList.add('intro-text-multiline');
-    await type('LLM Applications\nMulti-Agent | RAG', 45);
-    if (!overlay.isConnected) return;
-    await wait(700);
-    while (text.textContent.length) {
-      text.textContent = text.textContent.slice(0, -1);
-      await wait(18);
-    }
-    text.classList.remove('intro-text-multiline');
-    await wait(200);
-    await type('LLM Applications', 65);
+    await type('Full-Stack Developer', 65);
     if (!overlay.isConnected) return;
     await wait(500);
-    typewriter.textContent = 'LLM Applications';
+    typewriter.textContent = 'Full-Stack Developer';
     typewriter.classList.add('is-animated');
     document.querySelector('.hero-copy')?.classList.add('is-visible');
     document.body.classList.add('intro-arriving');
