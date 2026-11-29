@@ -31,7 +31,7 @@ img { max-width: 100%; display: block; }
 
 .site-header {
   width: min(calc(100% - 48px), var(--max));
-  height: 88px;
+  height: 72px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -50,7 +50,7 @@ img { max-width: 100%; display: block; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: white; background: var(--ink); font-size: 16px; letter-spacing: .04em; }
 .brand-name { font-size: 16px; }
-nav, .nav-links { display: flex; align-items: center; gap: 34px; }
+nav, .nav-links { display: flex; align-items: center; gap: 26px; }
 main, footer, .nav-links { transition: filter .45s cubic-bezier(.4, 0, .2, 1); }
 body.language-changing main, body.language-changing footer, body.language-changing .nav-links { filter: blur(12px); }
 .language-toggle { position: relative; flex: none; width: 132px; height: 40px; }
@@ -70,7 +70,7 @@ nav .nav-contact:hover { color: white; background: var(--ink); }
 
 .hero {
   width: min(calc(100% - 48px), var(--max));
-  min-height: calc(100vh - 88px);
+  min-height: calc(100vh - 72px);
   margin: 0 auto;
   padding: 72px 0 66px;
   display: grid;
@@ -203,7 +203,7 @@ footer a { color: var(--white); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 900px) {
-  .site-header { height: 76px; }
+  .site-header { height: 68px; }
   nav, .nav-links { gap: 16px; }
   .hero { min-height: auto; padding-top: 56px; grid-template-columns: 1fr; }
   .portrait-wrap { justify-self: center; width: min(82%, 430px); }
@@ -225,7 +225,7 @@ footer a { color: var(--white); }
   .footer-bottom a { right: 16px; bottom: 16px; padding: 10px 14px; }
   html { scroll-padding-top: 140px; }
   .site-header, .hero, .section-grid { width: min(calc(100% - 32px), var(--max)); }
-  .site-header { height: auto; min-height: 104px; top: 8px; padding: 10px 12px; align-items: flex-start; }
+  .site-header { height: auto; min-height: 96px; top: 8px; padding: 8px 12px; align-items: flex-start; }
   .site-header .brand { padding-top: 2px; }
   .site-header nav { flex: 1; min-width: 0; justify-content: flex-end; }
   .nav-links { position: absolute; left: 12px; right: 12px; bottom: 8px; justify-content: space-between; gap: 12px; overflow-x: auto; }
