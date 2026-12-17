@@ -5,14 +5,14 @@ const year = document.querySelector('[data-year]');
 const translations = [
   ['.skip-link', 'ข้ามไปยังเนื้อหา'],
   ['nav a[href="#about"]', 'เกี่ยวกับ'], ['nav a[href="#work"]', 'ผลงาน'], ['nav a[href="#skills"]', 'ทักษะ'], ['nav a[href="#contact"]', 'ติดต่อ'],
-  ['.hero .eyebrow', '<span></span> นักพัฒนา Full-Stack'],
-  ['.hero-intro', 'นักพัฒนาแอปพลิเคชันมือถือ | นักพัฒนา Back End'],
+  ['.hero .eyebrow', '<span></span> นักศึกษาฝึกงานด้านวิศวกรรม AI'],
+  ['.hero-intro', 'แอปพลิเคชัน LLM | ระบบ Multi-Agent | RAG'],
   ['.button-primary', 'ดูผลงาน <span aria-hidden="true">↘</span>'], ['.button-secondary', 'ดาวน์โหลดเรซูเม่'],
   ['.hero-contact-title', 'ติดต่อ'], ['.hero-facts div:nth-child(1) dt', 'อีเมล'], ['.hero-facts div:nth-child(3) dt', 'ที่อยู่'], ['.hero-facts div:nth-child(3) dd', 'ยะลา ประเทศไทย'], ['.hero-facts div:nth-child(4) dt', 'โทรศัพท์'],
   ['.availability', '<span></span> สนใจโอกาสฝึกงาน'], ['.portrait-note', 'ระบบ AI · ระบบอัตโนมัติ · การแก้ปัญหาในโลกจริง'],
   ['#about .section-label p', 'เกี่ยวกับ'],
   ['#about-title', 'ประวัติส่วนตัว'],
-  ['.about-detail p:nth-child(1)', 'นักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีสารสนเทศอัจฉริยะ มหาวิทยาลัยวลัยลักษณ์ มีประสบการณ์พัฒนาเว็บและแอปพลิเคชันมือถือด้วย Python, JavaScript, React, React Native รวมถึงเทคโนโลยี Backend เช่น FastAPI และ Express อีกทั้งมีความคุ้นเคยกับเทคโนโลยี AI ได้แก่ LLMs, RAG, Multi-Agent Architecture และ MCP ผ่านโปรเจกต์ทางการศึกษา สนใจด้านการพัฒนาซอฟต์แวร์ การแก้ปัญหา และการเรียนรู้เทคโนโลยีใหม่'],
+  ['.about-detail p:nth-child(1)', 'ผมเป็นนักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีสารสนเทศอัจฉริยะ มหาวิทยาลัยวลัยลักษณ์ ผมพัฒนาแอปพลิเคชันที่ใช้โมเดลภาษาขนาดใหญ่ (LLM) และออกแบบขั้นตอนการทำงานให้ AI หลายตัวทำงานร่วมกัน โดยใช้ RAG และ MCP เพื่อช่วยให้ AI ค้นหาข้อมูลที่เกี่ยวข้องและนำมาใช้ตอบคำถาม'],
   ['#work .section-label p', 'ผลงาน'], ['.work-heading .kicker', 'โปรเจกต์'], ['.project-type', 'ระบบสร้างเอกสารด้วย AI'],
   ['.project-summary h3', 'ระบบสร้างเอกสาร AUN-QA ด้วย AI (Generator Service)'],
   ['.project-summary > p:not(.project-type)', 'พัฒนาระบบสร้างเอกสารประเมินคุณภาพการศึกษาตามเกณฑ์ AUN-QA โดยใช้ Multi-Agent Architecture และ LLM ร่วมกับ RAG เพื่อค้นคืนข้อมูลและ Evidence ที่เกี่ยวข้อง สำหรับสร้างเนื้อหาในเอกสาร DOCX ตาม Template ที่กำหนด'],
@@ -79,12 +79,13 @@ setLanguage(language);
 if (year) year.textContent = new Date().getFullYear();
 
 const typewriter = document.querySelector('.typewriter');
+const heroTitle = typewriter?.textContent.trim();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let typewriterTimer;
 function startTypewriter(fromIntro = false) {
   clearTimeout(typewriterTimer);
   if (!typewriter) return;
-  const title = 'Full-Stack Developer';
+  const title = heroTitle;
   if (reducedMotion.matches) {
     typewriter.textContent = title;
     typewriter.classList.remove('is-animated');
@@ -120,10 +121,10 @@ function runIntro() {
     }
   }
   async function play() {
-    await type('Full-Stack Developer', 65);
+    await type(heroTitle, 65);
     if (!overlay.isConnected) return;
     await wait(500);
-    typewriter.textContent = 'Full-Stack Developer';
+    typewriter.textContent = heroTitle;
     typewriter.classList.add('is-animated');
     document.querySelector('.hero-copy')?.classList.add('is-visible');
     document.body.classList.add('intro-arriving');
